@@ -1,61 +1,150 @@
+# SupportPilot -- AI Ticket Resolution Agent
 
-# SupportPilot – AI Ticket Resolution Agent
+SupportPilot is an AI-powered IT support ticket management system
+designed to automate ticket classification, assess issue severity and
+business impact, and generate contextual troubleshooting recommendations
+using Retrieval-Augmented Generation (RAG).
 
-**Milestone 1: Ticket Ingestion, AI Classification, Severity Prediction & Priority Assignment**
+The project is developed in two milestones, progressively extending a
+traditional ticket management system into an AI-assisted support
+resolution platform.
 
-SupportPilot is a web-based IT support ticket management prototype. It accepts employee support requests, predicts the ticket category using a machine-learning text classifier, estimates severity and business impact using rule-based logic, and assigns a priority level. Submitted tickets are stored in an SQLite database and displayed on a dashboard.
+## Milestone 1 -- Ticket Classification and Prioritization
 
-> **Milestone 1 status:** Core workflow implemented and tested. The evaluation results below are reported as measured; the classification target has not yet been reached.
+The first milestone implements the core ticket management workflow.
 
-## Features implemented
+### Features
 
-- **Ticket submission:** Employees can submit their name, email address, ticket title and issue description through the dashboard.
-- **Automatic category classification:** A TF-IDF and Logistic Regression pipeline predicts one of six categories: Network, VPN, Password, Software, Hardware or System.
-- **Severity prediction:** Rule-based logic assigns Critical, High, Medium or Low severity based on issue wording.
-- **Business impact assessment:** Rule-based checks estimate High or Low business impact.
-- **Priority assignment:** A rule-based mapping assigns P1, P2, P3 or P4.
-- **Database storage:** Ticket details and analysis results are saved in SQLite.
-- **Dashboard:** Displays ticket statistics, AI analysis results and recently submitted tickets.
-- **REST API:** Flask endpoints support ticket submission and ticket retrieval.
+-   **Ticket submission:** Employees can submit support requests through
+    a web dashboard.
+-   **Automatic classification:** TF-IDF and Logistic Regression
+    classify tickets into Network, VPN, Password, Software, Hardware and
+    System categories.
+-   **Severity prediction:** Rule-based logic assigns Critical, High,
+    Medium or Low severity.
+-   **Business impact assessment:** Estimates the business impact of
+    reported issues.
+-   **Priority assignment:** Assigns P1, P2, P3 or P4 based on severity
+    and business impact.
+-   **Database management:** Stores tickets and classification results
+    in SQLite.
+-   **Dashboard:** Displays ticket statistics, classification results
+    and recent support requests.
 
-## Technology stack
+### Milestone 1 Evaluation
 
-| Area | Technology |
-|---|---|
-| Programming language | Python |
-| Backend | Flask |
-| Machine learning | scikit-learn |
-| Text representation | TF-IDF |
-| Classification algorithm | Logistic Regression |
-| Data handling | pandas |
-| Model persistence | joblib |
-| Database | SQLite |
-| Frontend | HTML, CSS, Bootstrap, JavaScript |
-| API format | JSON / Flask REST endpoints |
+  Component                                         Result
+  --------------------------------- ----------------------
+  Category classification                           72.92%
+  Severity prediction                 100% (20 test cases)
+  Priority rule evaluation             100% (6 test cases)
+  Ticket submission and retrieval                   Passed
 
-## System workflow
+*Note: The classification result is below the initial 90% target.
+Severity and priority results are based on their respective prepared
+test cases.*
 
-1. An employee submits a support ticket through the web dashboard.
-2. The backend combines the ticket title and description for analysis.
-3. The trained TF-IDF and Logistic Regression pipeline predicts the ticket category.
-4. Rule-based logic estimates severity and business impact.
-5. The priority mapping assigns a priority level.
-6. The ticket and its analysis results are stored in SQLite.
-7. The dashboard displays the analysis result and refreshes the recent-ticket list.
+### Milestone 1 -- Dashboard Screenshots
 
-## Priority mapping
+**1. SupportPilot Dashboard**
 
-| Severity | Business impact | Assigned priority |
-|---|---|---|
-| Critical | High or Low | P1 |
-| High | High | P1 |
-| High | Low | P2 |
-| Medium | High or Low | P3 |
-| Low | High or Low | P4 |
+![SupportPilot Dashboard](screenshots/06-supportpilot-dashboard.png)
 
-## Project structure
+**2. Ticket Submission and AI Classification**
 
-```text
+![Ticket Submission and AI
+Result](screenshots/07-ticket-submission-and-ai-result.png)
+
+**3. Recent Support Tickets**
+
+![Recent Tickets Dashboard](screenshots/08-recent-tickets-dashboard.png)
+
+------------------------------------------------------------------------
+
+## Milestone 2 -- RAG-Based AI Ticket Resolution
+
+The second milestone extends SupportPilot with an AI-powered resolution
+pipeline that retrieves relevant knowledge-base information and
+generates contextual troubleshooting recommendations.
+
+### Features
+
+-   **Ticket analysis:** Analyses submitted ticket information to
+    generate a knowledge retrieval query.
+-   **Knowledge base:** Uses a structured knowledge base containing IT
+    troubleshooting documentation across different support categories.
+-   **Information retrieval:** Uses TF-IDF vectorization and cosine
+    similarity to identify relevant knowledge-base articles.
+-   **Context augmentation:** Supplies retrieved knowledge to the
+    language model as context.
+-   **AI resolution generation:** Integrates the Groq API to generate
+    contextual troubleshooting recommendations.
+-   **Source attribution:** Displays the knowledge-base articles used to
+    generate each recommendation.
+-   **Insufficient knowledge handling:** Uses a relevance threshold to
+    avoid generating unsupported answers when relevant knowledge is
+    unavailable.
+-   **Performance monitoring:** Records retrieval relevance, AI
+    resolution generation success and average response time.
+
+### RAG Workflow
+
+1.  Ticket Analysis and Query Generation
+2.  Knowledge Base Retrieval
+3.  Context Augmentation
+4.  AI Response Generation using Groq
+
+### RAG Performance Metrics
+
+  -----------------------------------------------------------------------
+  Metric                              Description
+  ----------------------------------- -----------------------------------
+  Retrieval Relevance                 Percentage of retrieved articles
+                                      meeting the configured relevance
+                                      threshold
+
+  AI Resolution Success               Percentage of successful resolution
+                                      generations
+
+  Average Response Time               Average time taken for retrieval
+                                      and AI response generation
+  -----------------------------------------------------------------------
+
+Metrics are calculated from recorded resolution attempts. The retrieval
+relevance measure uses the configured similarity threshold and is not a
+manually verified accuracy score.
+
+### Milestone 2 -- Dashboard Screenshots
+
+**1. RAG-Based AI Resolution Dashboard**
+
+![RAG Resolution Dashboard](screenshots/12-rag.png)
+
+**2. RAG Performance Metrics**
+
+![RAG Performance Metrics](screenshots/13-metrics-rag.png)
+
+------------------------------------------------------------------------
+
+## Technology Stack
+
+  Area                   Technologies
+  ---------------------- ----------------------------------
+  Programming Language   Python
+  Backend                Flask
+  Machine Learning       scikit-learn
+  Text Processing        TF-IDF
+  Classification         Logistic Regression
+  Retrieval              TF-IDF, Cosine Similarity
+  Generative AI          Groq API
+  Database               SQLite
+  Data Processing        pandas, NumPy
+  Frontend               HTML, CSS, Bootstrap, JavaScript
+  Visualization          Chart.js
+
+## Project Structure
+
+``` text
 support_pilot/
 ├── app.py
 ├── classifier.py
@@ -63,154 +152,114 @@ support_pilot/
 ├── train_model.py
 ├── evaluation.py
 ├── evaluate_severity.py
-├── test_classifier.py
-├── test_database.py
-├── test_priority.py
-├── requirements.txt
+├── rag/
+│   ├── __init__.py
+│   ├── analyzer.py
+│   ├── retriever.py
+│   ├── generator.py
+│   └── pipeline.py
 ├── data/
 │   ├── tickets.csv
-│   └── severity_test.csv
+│   ├── severity_test.csv
+│   └── knowledge_base.json
 ├── models/
 │   └── ticket_classifier.pkl
 ├── templates/
 │   └── index.html
 ├── static/
 │   └── style.css
+├── screenshots/
+├── tests/
+├── requirements.txt
+├── .env
+├── .gitignore
 └── tickets.db
 ```
 
-The SQLite database and trained model are generated locally when the project is run. The `venv/` virtual environment should not be committed to Git.
+*The structure represents the main project components. Local database
+files, virtual environments and API credentials should not be committed
+to Git.*
 
-## Evaluation and testing
-
-The following are the results observed during Milestone 1 testing:
-
-| Component | Evaluation result | Target / interpretation |
-|---|---:|---|
-| Category classification | **72.92%** | 90% target not achieved yet |
-| Severity prediction | **100% (20 test cases)** | Exceeds the 85% target on the manually prepared test set |
-| Priority mapping | **100% (6 rule cases)** | All six predefined rule combinations passed |
-| Ticket submission and retrieval | Passed in functional testing | Flask and SQLite integration verified |
-
-### Evaluation notes
-
-- Category classification was evaluated using cross-validation on the current dataset of 48 ticket examples. The measured result was **72.92%**, so the 90% classification target remains future work.
-- Severity evaluation used 20 manually labelled test examples, with five examples for each severity class. All 20 matched the expected labels. This is a small, manually prepared test set and should not be interpreted as proof of performance on real-world tickets.
-- Priority evaluation checked six predefined severity/business-impact combinations. All six produced the expected priority. This measures rule coverage, **not** machine-learning prediction accuracy.
-- The dataset is a small prototype dataset. More varied, independently labelled support tickets are needed for a stronger evaluation and to improve classification performance.
-
-## Screenshots
-
-The screenshots below document the implementation and Milestone 1 tests.
-
-### 1. Model training and classification report
-![Model training and classification report](screenshots/01-classification-model-training.png)
-
-### 2. Category prediction examples
-![Ticket category prediction examples](screenshots/02-ticket-category-predictions.png)
-
-### 3. Severity, business impact and priority predictions
-![Severity, impact and priority predictions](screenshots/03-severity-impact-priority-predictions.png)
-
-### 4. SQLite database creation and retrieval test
-![SQLite database test](screenshots/04-sqlite-database-tests.png)
-
-### 5. Flask API running
-![Flask API running](screenshots/05-flask-api-running.png)
-
-### 6. SupportPilot dashboard
-![SupportPilot dashboard](screenshots/06-supportpilot-dashboard.png)
-
-### 7. Ticket submission and AI analysis result
-![Ticket submission and AI analysis result](screenshots/07-ticket-submission-and-ai-result.png)
-
-### 8. Recent tickets displayed on the dashboard
-![Recent tickets dashboard](screenshots/08-recent-tickets-dashboard.png)
-
-### 9. Classification cross-validation results
-![Classification cross-validation results](screenshots/09-classification-cross-validation-results.png)
-
-### 10. Visualization
-![Charts](screenshots/09-visualization.png)
-
-### 11. Severity evaluation results
-![Severity evaluation results](screenshots/10-severity-evaluation-results.png)
-
-### 12. Priority rule evaluation results
-![Priority rule evaluation results](screenshots/11-priority-rule-evaluation-results.png)
-
-## Setup and run locally
+## Setup and Installation
 
 ### 1. Clone the repository
 
-```bash
+``` bash
 git clone <your-repository-url>
 cd support_pilot
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a virtual environment
 
 **Windows PowerShell:**
 
-```powershell
+``` powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install dependencies
 
-```bash
+``` bash
 pip install -r requirements.txt
 ```
 
-### 4. Train the classification model
+### 4. Configure the Groq API key
 
-```bash
+Create a `.env` file in the project root:
+
+``` env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Keep `.env` excluded from Git.
+
+### 5. Train the classification model
+
+``` bash
 python train_model.py
 ```
 
-This creates the trained model at `models/ticket_classifier.pkl`.
+### 6. Run the application
 
-### 5. Start the Flask application
-
-```bash
+``` bash
 python app.py
 ```
 
-Open **http://127.0.0.1:5000/** in your browser.
+Open the application at:
 
-## API endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/` | Loads the SupportPilot dashboard |
-| `POST` | `/ticket` | Submits, analyses and stores a ticket |
-| `GET` | `/tickets` | Retrieves all stored tickets |
-| `GET` | `/ticket/<ticket_id>` | Retrieves a ticket by its ID |
-
-### Example ticket request
-
-```json
-{
-  "employee_name": "Alex",
-  "email": "alex@company.com",
-  "title": "VPN connection issue",
-  "description": "Unable to connect to the company VPN."
-}
+``` text
+http://127.0.0.1:5000/
 ```
 
-## Current limitations and future improvements
+## API Endpoints
 
-- Increase the size and diversity of the labelled ticket dataset.
-- Improve category classification to meet the 90% target using better training data and further model tuning.
-- Validate severity rules against a larger, independently labelled real-world dataset.
-- Add confidence-score calibration and display prediction confidence in the dashboard.
-- Add ticket status updates, filtering and search.
-- Explore a larger evaluation set and monitor performance across categories.
+  Method   Endpoint                        Purpose
+  -------- ------------------------------- -----------------------------------
+  GET      `/`                             Loads the dashboard
+  POST     `/ticket`                       Submits and classifies a ticket
+  GET      `/tickets`                      Retrieves all tickets
+  GET      `/ticket/<ticket_id>`           Retrieves an individual ticket
+  POST     `/ticket/<ticket_id>/resolve`   Generates an AI resolution
+  GET      `/metrics`                      Retrieves RAG performance metrics
 
-## Milestone 1 outcome
+## Future Improvements
 
-Milestone 1 delivers a working end-to-end prototype for ticket submission, automated category prediction, severity and business-impact assessment, priority assignment, database storage and dashboard display. Severity and priority rule tests passed on the prepared test cases. Category classification currently measures **72.92%**, and improving it to the 90% target is an identified next step.
+-   Expand the labelled ticket dataset to improve classification
+    performance.
+-   Evaluate retrieval quality using a larger manually verified test
+    set.
+-   Explore embedding-based semantic retrieval.
+-   Introduce user feedback to evaluate generated resolutions.
+-   Add ticket status management and resolution verification.
+-   Improve monitoring and evaluation across different ticket
+    categories.
 
----
+## Project Outcome
 
+SupportPilot evolves from an automated IT ticket classification and
+prioritization prototype into an AI-assisted ticket resolution system.
+
+By combining traditional machine learning, rule-based prioritization,
+knowledge retrieval and generative AI, the project demonstrates an
+end-to-end approach to intelligent IT support management.

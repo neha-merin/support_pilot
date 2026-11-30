@@ -1,66 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupportPilot | AI Ticket Resolution Agent</title>
 
-    <title>SupportPilot | AI Ticket Resolution</title>
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <!-- Chart.js -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
-    <style>
-        /* Analytics section */
-        .analytics-heading {
-            margin: 30px 0 18px;
-        }
-
-        .analytics-heading h4 {
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .analytics-heading p {
-            color: #777;
-            margin-bottom: 0;
-        }
-
-        .chart-card {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 22px;
-            height: 100%;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
-            border: 1px solid #eeeeee;
-        }
-
-        .chart-card h5 {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .chart-container {
-            position: relative;
-            height: 260px;
-            width: 100%;
-        }
-
-        .chart-note {
-            color: #888;
-            font-size: 12px;
-            margin-top: 12px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -69,9 +16,8 @@
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
-
         <div class="brand">
-            <div class="brand-icon">S</div>
+            <div class="brand-icon">SP</div>
             <div>
                 <h4>SupportPilot</h4>
                 <small>AI Support System</small>
@@ -80,32 +26,16 @@
 
         <div class="nav-label">WORKSPACE</div>
 
-        <a href="#" class="nav-item active">
-            <span>▦</span> Dashboard
-        </a>
-
-        <a href="#ticket-form" class="nav-item">
-            <span>＋</span> Submit Ticket
-        </a>
-
-        <a href="#ticket-list" class="nav-item">
-            <span>▤</span> All Tickets
-        </a>
-
-        <a href="#analytics-section" class="nav-item">
-            <span>▥</span> Analytics
-        </a>
+        <a href="#" class="nav-item active"><span>▦</span> Dashboard</a>
+        <a href="#ticket-form" class="nav-item"><span>＋</span> Submit Ticket</a>
+        <a href="#ticket-list" class="nav-item"><span>▤</span> All Tickets</a>
+        <a href="#analytics-section" class="nav-item"><span>▥</span> Analytics</a>
 
         <div class="sidebar-bottom">
-            <div class="system-status">
-                <span class="status-dot"></span>
-                System Operational
-            </div>
-            <small>SupportPilot v1.0</small>
+            <div><span class="status-dot"></span> System Operational</div>
+            <small>SupportPilot v2.0</small>
         </div>
-
     </aside>
-
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -113,8 +43,8 @@
         <!-- HEADER -->
         <header class="topbar">
             <div>
-                <h3>Dashboard Overview</h3>
-                <p>Monitor and manage IT support requests.</p>
+                <h3>Support Dashboard</h3>
+                <p>AI-powered IT ticket management and resolution.</p>
             </div>
 
             <div class="admin-profile">
@@ -126,21 +56,18 @@
             </div>
         </header>
 
-
         <!-- WELCOME -->
         <section class="welcome-card">
             <div>
-                <span class="welcome-tag">AI-POWERED IT SUPPORT</span>
+                <span class="welcome-tag">MILESTONE 2 · RAG-POWERED SUPPORT</span>
                 <h2>Welcome to SupportPilot</h2>
                 <p>
-                    Intelligent ticket classification,
-                    severity prediction and priority management.
+                    Intelligent ticket classification, knowledge retrieval
+                    and AI-powered troubleshooting recommendations.
                 </p>
             </div>
-
             <div class="welcome-symbol">✦</div>
         </section>
-
 
         <!-- STATISTICS -->
         <section class="stats-grid">
@@ -175,70 +102,47 @@
 
         </section>
 
-
-        <!-- ANALYTICS DASHBOARD -->
+        <!-- ANALYTICS -->
         <section id="analytics-section">
 
             <div class="analytics-heading">
                 <h4>Ticket Analytics</h4>
-                <p>Visual insights into support ticket distribution.</p>
+                <p>Insights into ticket categories, priorities and severity.</p>
             </div>
 
             <div class="row g-4">
 
-                <!-- CATEGORY CHART -->
-                <div class="col-lg-6 col-md-12">
+                <div class="col-lg-6">
                     <div class="chart-card">
                         <h5>Ticket Category Distribution</h5>
-
                         <div class="chart-container">
                             <canvas id="categoryChart"></canvas>
                         </div>
-
-                        <p class="chart-note">
-                            Distribution of tickets across all six categories.
-                        </p>
                     </div>
                 </div>
 
-
-                <!-- PRIORITY CHART -->
-                <div class="col-lg-6 col-md-12">
+                <div class="col-lg-6">
                     <div class="chart-card">
                         <h5>Ticket Priority Distribution</h5>
-
                         <div class="chart-container">
                             <canvas id="priorityChart"></canvas>
                         </div>
-
-                        <p class="chart-note">
-                            Number of tickets assigned to each priority level.
-                        </p>
                     </div>
                 </div>
 
-
-                <!-- SEVERITY CHART -->
-                <div class="col-lg-6 col-md-12">
+                <div class="col-lg-6">
                     <div class="chart-card">
                         <h5>Ticket Severity Distribution</h5>
-
                         <div class="chart-container">
                             <canvas id="severityChart"></canvas>
                         </div>
-
-                        <p class="chart-note">
-                            Distribution of Critical, High, Medium and Low severity tickets.
-                        </p>
                     </div>
                 </div>
 
             </div>
-
         </section>
 
-
-        <!-- TICKET FORM -->
+        <!-- SUBMIT TICKET -->
         <section class="content-card" id="ticket-form">
 
             <div class="section-heading">
@@ -246,7 +150,6 @@
                     <h4>Submit a Support Ticket</h4>
                     <p>Describe your IT issue and let AI analyze it.</p>
                 </div>
-
                 <span class="ai-badge">✦ AI Powered</span>
             </div>
 
@@ -256,35 +159,28 @@
 
                     <div class="col-md-6">
                         <label class="form-label">Employee Name</label>
-                        <input type="text"
-                               class="form-control"
+                        <input type="text" class="form-control"
                                id="employee_name"
-                               placeholder="Enter your name"
-                               required>
+                               placeholder="Enter your name" required>
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label">Email Address</label>
-                        <input type="email"
-                               class="form-control"
+                        <input type="email" class="form-control"
                                id="email"
-                               placeholder="name@company.com"
-                               required>
+                               placeholder="name@company.com" required>
                     </div>
 
                     <div class="col-12">
                         <label class="form-label">Ticket Title</label>
-                        <input type="text"
-                               class="form-control"
+                        <input type="text" class="form-control"
                                id="title"
-                               placeholder="Example: VPN connection issue"
-                               required>
+                               placeholder="Example: VPN connection issue" required>
                     </div>
 
                     <div class="col-12">
                         <label class="form-label">Describe Your Issue</label>
-                        <textarea class="form-control"
-                                  id="description"
+                        <textarea class="form-control" id="description"
                                   rows="4"
                                   placeholder="Explain your technical problem..."
                                   required></textarea>
@@ -294,28 +190,24 @@
 
                 <div class="form-footer">
                     <span>✦ Your ticket will be analyzed automatically.</span>
-
                     <button type="submit" class="submit-btn" id="submitBtn">
                         Analyze & Submit →
                     </button>
                 </div>
 
             </form>
-
         </section>
 
-
-        <!-- AI RESULT -->
+        <!-- CLASSIFICATION RESULTS -->
         <section class="content-card result-card"
-                 id="resultSection"
-                 style="display:none;">
+                 id="resultSection" style="display:none;">
 
             <div class="section-heading">
                 <div>
-                    <h4>AI Analysis Results</h4>
-                    <p>Your ticket has been successfully processed.</p>
+                    <h4>AI Ticket Analysis</h4>
+                    <p>Classification and priority assignment results.</p>
                 </div>
-                <span class="ai-badge">✦ Analysis Complete</span>
+                <span class="ai-badge">Analysis Complete</span>
             </div>
 
             <div class="result-grid">
@@ -351,20 +243,246 @@
                 </div>
 
             </div>
+        </section>
+
+        <!-- MILESTONE 2: AI RESOLUTION DASHBOARD -->
+        <section class="content-card"
+                 id="resolutionSection"
+                 style="display:none;">
+
+            <div class="section-heading">
+                <div>
+                    <h4>Knowledge Retrieval & Resolution Generation</h4>
+                    <p>RAG-powered troubleshooting and response generation.</p>
+                </div>
+                <span class="ai-badge">Milestone 2</span>
+            </div>
+
+            <!-- LEFT PANEL: CURRENT TICKET -->
+            <div class="current-ticket-panel">
+
+                <h5>▣ Current Ticket</h5>
+
+                <div class="ticket-reference">
+                    <strong id="resolutionTicketId">#-</strong>
+                    <span class="processing-badge" id="resolutionStatus">
+                        Processing
+                    </span>
+                </div>
+
+                <h6 id="currentTicketTitle">Select a ticket</h6>
+
+                <p id="currentTicketDescription">
+                    Ticket details will appear here.
+                </p>
+
+                <div class="ticket-information">
+                    <span>
+                        <strong>Category:</strong>
+                        <span id="currentTicketCategory">-</span>
+                    </span>
+
+                    <span>
+                        <strong>Priority:</strong>
+                        <span id="currentTicketPriority">-</span>
+                    </span>
+
+                    <span>
+                        <strong>Severity:</strong>
+                        <span id="currentTicketSeverity">-</span>
+                    </span>
+                </div>
+
+                <!-- SEARCH QUERY -->
+                <div class="search-query-panel">
+                    <small>Knowledge Base Search Query</small>
+                    <p id="resolutionSearchQuery">
+                        Waiting for ticket analysis...
+                    </p>
+                </div>
+
+                <!-- RETRIEVED ARTICLES -->
+                <h6 class="retrieved-heading">
+                    Retrieved Knowledge Base Articles
+                </h6>
+
+                <div id="retrievedArticles">
+                    <div class="retrieved-article">
+                        <strong>Knowledge retrieval results</strong>
+                        <p>Articles will appear here after retrieval.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL: AI RESOLUTION -->
+            <div class="ai-resolution-panel">
+
+                <h5>✦ AI Resolution Generator</h5>
+
+                <!-- RAG WORKFLOW -->
+                <div class="workflow-section">
+                    <h6>RAG Workflow Status</h6>
+
+                    <div class="workflow-steps" id="workflowSteps">
+
+                        <div class="workflow-step">
+                            <span>1</span>
+                            Ticket Analysis & Query Generation
+                        </div>
+
+                        <div class="workflow-step">
+                            <span>2</span>
+                            Knowledge Base Retrieval
+                        </div>
+
+                        <div class="workflow-step">
+                            <span>3</span>
+                            Context Augmentation
+                        </div>
+
+                        <div class="workflow-step">
+                            <span>4</span>
+                            Response Generation
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- GENERATED RESPONSE -->
+                <div class="resolution-content">
+
+                    <div class="resolution-heading">
+                        <span class="resolution-icon">✦</span>
+
+                        <div>
+                            <h5>Generated Resolution</h5>
+                            <small id="resolutionModel">
+                                AI model not available
+                            </small>
+                        </div>
+                    </div>
+
+                    <div id="resolutionText" class="resolution-text">
+                        Generate a resolution to see troubleshooting steps.
+                    </div>
+
+                </div>
+
+                <!-- KNOWLEDGE BASE SOURCES -->
+                <div class="sources-section">
+
+                    <h5>Knowledge Base Sources</h5>
+
+                    <p class="sources-description">
+                        Articles used to generate this recommendation.
+                    </p>
+
+                    <div id="resolutionSources">
+                        <span class="text-muted">No sources available.</span>
+                    </div>
+
+                </div>
+
+                <!-- DISCLAIMER -->
+                <div class="resolution-disclaimer">
+                    AI-generated recommendations should be reviewed by
+                    the employee or IT support team. An issue is not
+                    considered resolved until it has been verified.
+                </div>
+
+            </div>
+
+            <!-- RAG PERFORMANCE METRICS -->
+            <div class="rag-metrics-section">
+
+                <div class="metrics-heading">
+                    <div>
+                        <h5>RAG Performance Metrics</h5>
+                        <p>Measured performance of the AI resolution pipeline.</p>
+                    </div>
+
+                    <span class="metrics-live-badge">
+                        ● Live Metrics
+                    </span>
+                </div>
+
+                <div class="rag-metrics-grid">
+
+                    <!-- METRIC 1 -->
+                    <div class="rag-metric-card">
+
+                        <div class="rag-metric-top">
+                            <span class="rag-metric-icon purple">◎</span>
+                            <span class="rag-metric-label">
+                                RETRIEVAL RELEVANCE
+                            </span>
+                        </div>
+
+                        <h3 id="retrievalAccuracy">--%</h3>
+
+                        <p>
+                            Retrieved articles meeting the relevance threshold
+                        </p>
+
+                    </div>
+
+                    <!-- METRIC 2 -->
+                    <div class="rag-metric-card">
+
+                        <div class="rag-metric-top">
+                            <span class="rag-metric-icon green">✓</span>
+                            <span class="rag-metric-label">
+                                AI RESOLUTION SUCCESS
+                            </span>
+                        </div>
+
+                        <h3 id="resolutionRate">--%</h3>
+
+                        <p>
+                            Successful generations per resolution attempt
+                        </p>
+
+                    </div>
+
+                    <!-- METRIC 3 -->
+                    <div class="rag-metric-card">
+
+                        <div class="rag-metric-top">
+                            <span class="rag-metric-icon orange">◷</span>
+                            <span class="rag-metric-label">
+                                AVG. RESPONSE TIME
+                            </span>
+                        </div>
+
+                        <h3 id="averageResponseTime">-- s</h3>
+
+                        <p>
+                            Average retrieval and generation time
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="metrics-note" id="metricsUpdated">
+                    Waiting for performance data...
+                </p>
+
+            </div>
 
         </section>
 
-
-        <!-- TICKET TABLE -->
+        <!-- RECENT TICKETS -->
         <section class="content-card" id="ticket-list">
 
             <div class="section-heading">
                 <div>
                     <h4>Recent Support Tickets</h4>
-                    <p>View all submitted IT support requests.</p>
+                    <p>View and manage submitted IT support requests.</p>
                 </div>
 
-                <button class="refresh-btn" onclick="loadTickets()">
+                <button class="refresh-btn" id="refreshBtn">
                     ↻ Refresh
                 </button>
             </div>
@@ -382,12 +500,13 @@
                             <th>Severity</th>
                             <th>Priority</th>
                             <th>Status</th>
+                            <th>AI Resolution</th>
                         </tr>
                     </thead>
 
                     <tbody id="ticketTableBody">
                         <tr>
-                            <td colspan="7" class="text-center">
+                            <td colspan="8" class="text-center">
                                 Loading tickets...
                             </td>
                         </tr>
@@ -396,7 +515,6 @@
                 </table>
 
             </div>
-
         </section>
 
         <footer>
@@ -404,377 +522,714 @@
         </footer>
 
     </main>
-
 </div>
 
 
 <!-- JAVASCRIPT -->
 <script>
 
-    // ==================================
-    // CHART INSTANCES
-    // ==================================
-
-    let categoryChart = null;
-    let priorityChart = null;
-    let severityChart = null;
+let categoryChart = null;
+let priorityChart = null;
+let severityChart = null;
 
 
-    // ==================================
-    // CREATE / UPDATE CHARTS
-    // ==================================
+/* =====================================
+   1. UPDATE ANALYTICS CHARTS
+===================================== */
 
-    function updateCharts(tickets) {
+function updateCharts(tickets) {
 
-        const categories = [
-            "Network",
-            "VPN",
-            "Password",
-            "Software",
-            "Hardware",
-            "System"
-        ];
+    const categories = [
+        "Network", "VPN", "Password",
+        "Software", "Hardware", "System"
+    ];
 
-        const priorities = ["P1", "P2", "P3", "P4"];
+    const priorities = ["P1", "P2", "P3", "P4"];
 
-        const severities = [
-            "Critical",
-            "High",
-            "Medium",
-            "Low"
-        ];
+    const severities = ["Critical", "High", "Medium", "Low"];
 
+    const categoryCounts = categories.map(category =>
+        tickets.filter(t =>
+            (t.category || "").toLowerCase() === category.toLowerCase()
+        ).length
+    );
 
-        // Count category tickets
-        const categoryCounts = categories.map(category =>
-            tickets.filter(ticket =>
-                (ticket.category || "").toLowerCase() === category.toLowerCase()
-            ).length
-        );
+    const priorityCounts = priorities.map(priority =>
+        tickets.filter(t =>
+            (t.priority || "").toUpperCase() === priority
+        ).length
+    );
 
+    const severityCounts = severities.map(severity =>
+        tickets.filter(t =>
+            (t.severity || "").toLowerCase() === severity.toLowerCase()
+        ).length
+    );
 
-        // Count priority tickets
-        const priorityCounts = priorities.map(priority =>
-            tickets.filter(ticket =>
-                (ticket.priority || "").toUpperCase() === priority
-            ).length
-        );
+    function createChart(existingChart, canvasId, type, labels, values) {
 
-
-        // Count severity tickets
-        const severityCounts = severities.map(severity =>
-            tickets.filter(ticket =>
-                (ticket.severity || "").toLowerCase() === severity.toLowerCase()
-            ).length
-        );
-
-
-        // CATEGORY DOUGHNUT CHART
-        const categoryData = {
-            labels: categories,
-            datasets: [{
-                data: categoryCounts,
-                backgroundColor: [
-                    "#6366F1",
-                    "#14B8A6",
-                    "#F59E0B",
-                    "#EC4899",
-                    "#3B82F6",
-                    "#8B5CF6"
-                ],
-                borderWidth: 2,
-                borderColor: "#ffffff"
-            }]
-        };
-
-
-        if (categoryChart) {
-            categoryChart.data = categoryData;
-            categoryChart.update();
-        } else {
-            categoryChart = new Chart(
-                document.getElementById("categoryChart"),
-                {
-                    type: "doughnut",
-                    data: categoryData,
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: "bottom"
-                            }
-                        }
-                    }
-                }
-            );
+        if (existingChart) {
+            existingChart.data.datasets[0].data = values;
+            existingChart.update();
+            return existingChart;
         }
 
-
-        // PRIORITY BAR CHART
-        const priorityData = {
-            labels: priorities,
-            datasets: [{
-                label: "Number of Tickets",
-                data: priorityCounts,
-                backgroundColor: [
-                    "#EF4444",
-                    "#F59E0B",
-                    "#3B82F6",
-                    "#14B8A6"
-                ],
-                borderRadius: 7,
-                borderSkipped: false
-            }]
-        };
-
-
-        if (priorityChart) {
-            priorityChart.data = priorityData;
-            priorityChart.update();
-        } else {
-            priorityChart = new Chart(
-                document.getElementById("priorityChart"),
-                {
-                    type: "bar",
-                    data: priorityData,
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                ticks: {
-                                    precision: 0
-                                }
-                            }
-                        }
+        return new Chart(document.getElementById(canvasId), {
+            type: type,
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: [
+                        "#6366F1",
+                        "#14B8A6",
+                        "#F59E0B",
+                        "#EC4899",
+                        "#3B82F6",
+                        "#8B5CF6"
+                    ],
+                    borderWidth: 2,
+                    borderColor: "#ffffff"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
                     }
                 }
-            );
+            }
+        });
+    }
+
+    categoryChart = createChart(
+        categoryChart, "categoryChart",
+        "doughnut", categories, categoryCounts
+    );
+
+    priorityChart = createChart(
+        priorityChart, "priorityChart",
+        "doughnut", priorities, priorityCounts
+    );
+
+    severityChart = createChart(
+        severityChart, "severityChart",
+        "doughnut", severities, severityCounts
+    );
+}
+
+
+/* =====================================
+   2. SUBMIT SUPPORT TICKET
+===================================== */
+
+document.getElementById("ticketForm")
+    .addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("submitBtn");
+
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+
+    const ticketData = {
+        employee_name: document.getElementById("employee_name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        title: document.getElementById("title").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    try {
+
+        const response = await fetch("/ticket", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(ticketData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Ticket submission failed.");
         }
 
+        document.getElementById("resultId").textContent = result.ticket_id;
+        document.getElementById("resultCategory").textContent = result.category;
+        document.getElementById("resultSeverity").textContent = result.severity;
+        document.getElementById("resultImpact").textContent = result.business_impact;
+        document.getElementById("resultPriority").textContent = result.priority;
+        document.getElementById("resultStatus").textContent = result.status;
 
-        // SEVERITY DOUGHNUT CHART
-        const severityData = {
-            labels: severities,
-            datasets: [{
-                data: severityCounts,
-                backgroundColor: [
-                    "#DC2626",
-                    "#F59E0B",
-                    "#3B82F6",
-                    "#14B8A6"
-                ],
-                borderWidth: 2,
-                borderColor: "#ffffff"
-            }]
-        };
+        document.getElementById("resultSection").style.display = "block";
 
+        document.getElementById("ticketForm").reset();
 
-        if (severityChart) {
-            severityChart.data = severityData;
-            severityChart.update();
-        } else {
-            severityChart = new Chart(
-                document.getElementById("severityChart"),
-                {
-                    type: "doughnut",
-                    data: severityData,
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: "bottom"
-                            }
-                        }
-                    }
-                }
-            );
-        }
+        await loadTickets();
+
+        document.getElementById("resultSection")
+            .scrollIntoView({ behavior: "smooth" });
+
+        alert("Ticket submitted successfully!");
+
+    } catch (error) {
+
+        console.error(error);
+        alert(error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Analyze & Submit →";
 
     }
 
+});
 
-    // ==================================
-    // SUBMIT TICKET
-    // ==================================
 
-    document.getElementById("ticketForm")
-        .addEventListener("submit", async function(event) {
+/* =====================================
+   3. LOAD ALL TICKETS
+===================================== */
 
-        event.preventDefault();
+async function loadTickets() {
 
-        const button = document.getElementById("submitBtn");
+    const tableBody = document.getElementById("ticketTableBody");
 
-        button.disabled = true;
-        button.textContent = "Analyzing...";
+    try {
 
-        const ticketData = {
-            employee_name: document.getElementById("employee_name").value.trim(),
-            email: document.getElementById("email").value.trim(),
-            title: document.getElementById("title").value.trim(),
-            description: document.getElementById("description").value.trim()
-        };
+        const response = await fetch("/tickets");
 
-        try {
-
-            const response = await fetch("/ticket", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(ticketData)
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.error || "Ticket submission failed");
-            }
-
-            // Display AI results
-            document.getElementById("resultId").textContent = result.ticket_id;
-            document.getElementById("resultCategory").textContent = result.category;
-            document.getElementById("resultSeverity").textContent = result.severity;
-            document.getElementById("resultImpact").textContent = result.business_impact;
-            document.getElementById("resultPriority").textContent = result.priority;
-            document.getElementById("resultStatus").textContent = result.status;
-
-            document.getElementById("resultSection").style.display = "block";
-
-            document.getElementById("resultSection")
-                .scrollIntoView({ behavior: "smooth" });
-
-            document.getElementById("ticketForm").reset();
-
-            // Refresh table, statistics and charts
-            await loadTickets();
-
-            alert("Ticket submitted successfully!");
-
-        } catch (error) {
-
-            alert(error.message);
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "Analyze & Submit →";
-
+        if (!response.ok) {
+            throw new Error("Unable to retrieve tickets.");
         }
 
-    });
+        const data = await response.json();
+        const tickets = data.tickets || [];
 
+        document.getElementById("totalTickets").textContent =
+            tickets.length;
 
-    // ==================================
-    // LOAD ALL TICKETS
-    // ==================================
+        document.getElementById("highPriority").textContent =
+            tickets.filter(t =>
+                ["P1", "P2"].includes((t.priority || "").toUpperCase())
+            ).length;
 
-    async function loadTickets() {
+        document.getElementById("openTickets").textContent =
+            tickets.filter(t =>
+                (t.status || "").toLowerCase() === "open"
+            ).length;
 
-        const tableBody = document.getElementById("ticketTableBody");
+        document.getElementById("classifiedTickets").textContent =
+            tickets.filter(t => t.category).length;
 
-        try {
+        updateCharts(tickets);
 
-            const response = await fetch("/tickets");
+        tableBody.innerHTML = "";
 
-            if (!response.ok) {
-                throw new Error("Unable to retrieve tickets");
-            }
-
-            const data = await response.json();
-
-            const tickets = data.tickets || [];
-
-
-            // UPDATE DASHBOARD STATISTICS
-            document.getElementById("totalTickets").textContent =
-                tickets.length;
-
-            document.getElementById("highPriority").textContent =
-                tickets.filter(t =>
-                    ["P1", "P2"].includes((t.priority || "").toUpperCase())
-                ).length;
-
-            document.getElementById("openTickets").textContent =
-                tickets.filter(t =>
-                    (t.status || "").toLowerCase() === "open"
-                ).length;
-
-            document.getElementById("classifiedTickets").textContent =
-                tickets.filter(t => t.category).length;
-
-
-            // UPDATE CHARTS
-            updateCharts(tickets);
-
-
-            // UPDATE TICKET TABLE
-            tableBody.innerHTML = "";
-
-            if (tickets.length === 0) {
-
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="text-center">
-                            No tickets submitted yet.
-                        </td>
-                    </tr>
-                `;
-
-                return;
-            }
-
-            tickets.forEach(ticket => {
-
-                const row = document.createElement("tr");
-
-                const values = [
-                    "#" + ticket.ticket_id,
-                    ticket.employee_name,
-                    ticket.title,
-                    ticket.category,
-                    ticket.severity,
-                    ticket.priority,
-                    ticket.status
-                ];
-
-                values.forEach(value => {
-                    const cell = document.createElement("td");
-                    cell.textContent = value ?? "-";
-                    row.appendChild(cell);
-                });
-
-                tableBody.appendChild(row);
-
-            });
-
-        } catch (error) {
+        if (tickets.length === 0) {
 
             tableBody.innerHTML = `
                 <tr>
-                    <td colspan="7" class="text-center text-danger">
-                        Unable to load tickets.
+                    <td colspan="8" class="text-center">
+                        No tickets submitted yet.
                     </td>
                 </tr>
             `;
 
-            console.error(error);
-
+            return;
         }
+
+        tickets.forEach(ticket => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                "#" + ticket.ticket_id,
+                ticket.employee_name,
+                ticket.title,
+                ticket.category,
+                ticket.severity,
+                ticket.priority,
+                ticket.status
+            ];
+
+            values.forEach(value => {
+
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "-";
+                row.appendChild(cell);
+
+            });
+
+            const actionCell = document.createElement("td");
+            const button = document.createElement("button");
+
+            button.className = "ai-resolve-btn";
+
+            const hasResolution = Boolean(ticket.resolution);
+
+            button.textContent = hasResolution
+                ? "View Resolution"
+                : "Generate Resolution";
+
+            button.addEventListener("click", () => {
+                generateResolution(ticket, hasResolution);
+            });
+
+            actionCell.appendChild(button);
+            row.appendChild(actionCell);
+            tableBody.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center text-danger">
+                    Unable to load tickets.
+                </td>
+            </tr>
+        `;
 
     }
 
+}
 
-    // LOAD DATA WHEN DASHBOARD OPENS
+
+/* =====================================
+   4. DISPLAY RETRIEVED ARTICLES
+===================================== */
+
+function displayRetrievedArticles(articles) {
+
+    const container = document.getElementById("retrievedArticles");
+
+    container.innerHTML = "";
+
+    if (!Array.isArray(articles) || articles.length === 0) {
+
+        container.innerHTML = `
+            <div class="retrieved-article">
+                <strong>No articles returned</strong>
+                <p>No retrieved article details were included in the response.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    articles.forEach(article => {
+
+        const card = document.createElement("div");
+        card.className = "retrieved-article";
+
+        const title = document.createElement("strong");
+        title.textContent =
+            article.title || article.id || "Knowledge Article";
+
+        const description = document.createElement("p");
+
+        description.textContent = article.content
+            ? article.content.substring(0, 180) + "..."
+            : "Retrieved knowledge-base article.";
+
+        const score = document.createElement("small");
+
+        if (article.similarity_score !== undefined) {
+
+            score.textContent =
+                "Relevance: " +
+                (Number(article.similarity_score) * 100).toFixed(1) +
+                "%";
+
+        }
+
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(score);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   5. UPDATE RAG WORKFLOW
+===================================== */
+
+function updateWorkflow(knowledgeFound, generated) {
+
+    const steps = [
+        "Ticket Analysis & Query Generation",
+        "Knowledge Base Retrieval",
+        "Context Augmentation",
+        "Response Generation"
+    ];
+
+    const container = document.getElementById("workflowSteps");
+
+    container.innerHTML = "";
+
+    steps.forEach((step, index) => {
+
+        const item = document.createElement("div");
+        item.className = "workflow-step";
+
+        const number = document.createElement("span");
+        number.textContent = index + 1;
+
+        const label = document.createElement("span");
+
+        if (index === 0) {
+
+            label.textContent = step;
+            item.classList.add("completed");
+
+        } else if (index === 1 && knowledgeFound) {
+
+            label.textContent = step;
+            item.classList.add("completed");
+
+        } else if (index === 2 && knowledgeFound) {
+
+            label.textContent = step;
+            item.classList.add("completed");
+
+        } else if (index === 3 && generated) {
+
+            label.textContent = step;
+            item.classList.add("completed");
+
+        } else if (index === 1) {
+
+            label.textContent = "Knowledge Not Found";
+
+        } else if (index === 2) {
+
+            label.textContent = "Context Unavailable";
+
+        } else {
+
+            label.textContent = "Response Pending";
+
+        }
+
+        item.appendChild(number);
+        item.appendChild(label);
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+/* =====================================
+   6. GENERATE / VIEW AI RESOLUTION
+===================================== */
+
+async function generateResolution(ticket, hasSavedResolution) {
+
+    const ticketId = ticket.ticket_id;
+
+    const section = document.getElementById("resolutionSection");
+
+    const resolutionText = document.getElementById("resolutionText");
+
+    const sourcesContainer = document.getElementById("resolutionSources");
+
+    const statusBadge = document.getElementById("resolutionStatus");
+
+    const modelElement = document.getElementById("resolutionModel");
+
+    section.style.display = "grid";
+
+    section.scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("resolutionTicketId").textContent =
+        "#" + ticketId;
+
+    document.getElementById("currentTicketTitle").textContent =
+        ticket.title || "Untitled ticket";
+
+    document.getElementById("currentTicketDescription").textContent =
+        ticket.description || "No description available.";
+
+    document.getElementById("currentTicketCategory").textContent =
+        ticket.category || "-";
+
+    document.getElementById("currentTicketPriority").textContent =
+        ticket.priority || "-";
+
+    document.getElementById("currentTicketSeverity").textContent =
+        ticket.severity || "-";
+
+    document.getElementById("resolutionSearchQuery").textContent =
+        "Analyzing ticket...";
+
+    displayRetrievedArticles([]);
+
+    resolutionText.textContent = hasSavedResolution
+        ? "Loading saved resolution..."
+        : "Generating AI resolution. Please wait...";
+
+    sourcesContainer.textContent = "Loading sources...";
+
+    statusBadge.textContent = "Processing";
+
+    modelElement.textContent = "Loading...";
+
+    updateWorkflow(false, false);
+
+    try {
+
+        let result;
+
+        if (hasSavedResolution) {
+
+            const response = await fetch(`/ticket/${ticketId}`);
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve saved ticket.");
+            }
+
+            result = await response.json();
+
+            result.sources = result.resolution_sources;
+            result.model = result.resolution_model;
+
+        } else {
+
+            const response = await fetch(`/ticket/${ticketId}/resolve`, {
+                method: "POST"
+            });
+
+            result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Resolution generation failed."
+                );
+            }
+
+        }
+
+
+        // DISPLAY RESOLUTION
+
+        resolutionText.textContent =
+            result.resolution || "No resolution available.";
+
+
+        // DISPLAY STATUS
+
+        const resolutionStatus =
+            result.resolution_status ||
+            result.status ||
+            "RESOLUTION_GENERATED";
+
+        statusBadge.textContent = resolutionStatus;
+
+
+        // DISPLAY MODEL
+
+        modelElement.textContent =
+            result.model ||
+            result.resolution_model ||
+            "Not available";
+
+
+        // DISPLAY SOURCES
+
+        let sources = result.sources || result.resolution_sources || [];
+
+        if (typeof sources === "string") {
+
+            try {
+                sources = JSON.parse(sources);
+            } catch (error) {
+                sources = [];
+            }
+
+        }
+
+        sourcesContainer.innerHTML = "";
+
+        if (Array.isArray(sources) && sources.length > 0) {
+
+            sources.forEach(source => {
+
+                const badge = document.createElement("span");
+                badge.className = "source-badge";
+                badge.textContent = source;
+
+                sourcesContainer.appendChild(badge);
+
+            });
+
+        } else {
+
+            sourcesContainer.textContent =
+                "No knowledge-base sources were used.";
+
+        }
+
+
+        // DISPLAY SEARCH QUERY
+
+        const searchQuery =
+            result.search_query ||
+            result.analysis?.search_query ||
+            "Search query not provided by the backend.";
+
+        document.getElementById("resolutionSearchQuery").textContent =
+            searchQuery;
+
+
+        // DISPLAY RETRIEVED ARTICLES
+
+        displayRetrievedArticles(
+            result.retrieved_articles || []
+        );
+
+
+        // UPDATE WORKFLOW
+
+        const knowledgeFound =
+            result.rag_status === "KNOWLEDGE_FOUND" ||
+            sources.length > 0;
+
+        const generated =
+            resolutionStatus === "RESOLUTION_GENERATED" ||
+            resolutionStatus === "RESOLUTION GENERATED";
+
+        updateWorkflow(knowledgeFound, generated);
+
+
+        // REFRESH TICKETS AND METRICS
+
+        await loadTickets();
+        await loadRagMetrics();
+
+    } catch (error) {
+
+        console.error(error);
+
+        resolutionText.textContent =
+            "Unable to generate the AI resolution.\n\n" + error.message;
+
+        sourcesContainer.textContent = "Sources unavailable.";
+
+        statusBadge.textContent = "Generation Failed";
+
+        modelElement.textContent = "Unavailable";
+
+        updateWorkflow(false, false);
+
+        await loadRagMetrics();
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* =====================================
+   7. LOAD RAG PERFORMANCE METRICS
+===================================== */
+
+async function loadRagMetrics() {
+
+    try {
+
+        const response = await fetch("/metrics");
+
+        if (!response.ok) {
+            throw new Error("Unable to load metrics");
+        }
+
+        const metrics = await response.json();
+
+        // RETRIEVAL RELEVANCE
+
+        document.getElementById("retrievalAccuracy").textContent =
+            metrics.retrieval_relevance_rate !== null &&
+            metrics.retrieval_relevance_rate !== undefined
+                ? Number(metrics.retrieval_relevance_rate).toFixed(1) + "%"
+                : "--%";
+
+
+        // AI RESOLUTION SUCCESS RATE
+
+        document.getElementById("resolutionRate").textContent =
+            metrics.resolution_success_rate !== null &&
+            metrics.resolution_success_rate !== undefined
+                ? Number(metrics.resolution_success_rate).toFixed(1) + "%"
+                : "--%";
+
+
+        // AVERAGE RESPONSE TIME
+
+        document.getElementById("averageResponseTime").textContent =
+            metrics.average_response_time !== null &&
+            metrics.average_response_time !== undefined
+                ? Number(metrics.average_response_time).toFixed(2) + " s"
+                : "-- s";
+
+
+        // METRIC INFORMATION
+
+        document.getElementById("metricsUpdated").textContent =
+            metrics.total_attempts > 0
+                ? "Based on " + metrics.total_attempts +
+                  " recorded resolution attempts."
+                : "No resolution attempts recorded yet.";
+
+    } catch (error) {
+
+        console.error("Metrics error:", error);
+
+        document.getElementById("metricsUpdated").textContent =
+            "Performance metrics are currently unavailable.";
+
+    }
+
+}
+
+
+/* =====================================
+   8. REFRESH BUTTON
+===================================== */
+
+document.getElementById("refreshBtn")
+    .addEventListener("click", async () => {
+
+        await loadTickets();
+        await loadRagMetrics();
+
+    });
+
+
+/* =====================================
+   9. INITIAL LOAD
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
     loadTickets();
+    loadRagMetrics();
+
+});
 
 </script>
 

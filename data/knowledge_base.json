@@ -1,0 +1,81 @@
+
+[
+  {
+    "id": "KB001",
+    "title": "VPN Troubleshooting Guide",
+    "category": "VPN",
+    "keywords": [
+      "vpn",
+      "connection",
+      "timeout",
+      "server",
+      "authentication"
+    ],
+    "content": "This guide helps troubleshoot VPN connection failures. Step 1: Verify that the device has an active internet connection. Step 2: Check that the VPN client is installed and running. Step 3: Verify the VPN server address and connection profile. Step 4: Check username, password and MFA authentication settings. Step 5: Restart the VPN client and attempt to reconnect. Step 6: Clear cached credentials if authentication fails. Step 7: If the connection continues to time out, contact IT support."
+  },
+  {
+    "id": "KB002",
+    "title": "Network Connectivity Troubleshooting",
+    "category": "Network",
+    "keywords": [
+      "wifi",
+      "network",
+      "internet",
+      "dns",
+      "connectivity"
+    ],
+    "content": "This guide helps resolve network connectivity problems. Step 1: Check whether the device is connected to the correct WiFi or wired network. Step 2: Verify that airplane mode is disabled. Step 3: Restart the network adapter. Step 4: Check whether other devices can access the internet. Step 5: Check DNS configuration if DNS errors occur. Step 6: Record any error messages. Step 7: Escalate persistent connectivity problems to the network administrator."
+  },
+  {
+    "id": "KB003",
+    "title": "Password Reset and Account Access Guide",
+    "category": "Password",
+    "keywords": [
+      "password",
+      "login",
+      "account",
+      "locked",
+      "authentication"
+    ],
+    "content": "This guide helps employees resolve password and account access problems. Step 1: Verify that the correct username is being used. Step 2: Check whether Caps Lock is enabled. Step 3: Use the organization's approved password reset portal. Step 4: Complete the required identity verification process. Step 5: If the account is locked, contact IT support. Step 6: Never share passwords or verification codes. Step 7: If MFA is not working, request assistance from the IT administrator."
+  },
+  {
+    "id": "KB004",
+    "title": "Software Application Troubleshooting",
+    "category": "Software",
+    "keywords": [
+      "software",
+      "application",
+      "crash",
+      "error",
+      "installation"
+    ],
+    "content": "This guide helps troubleshoot software application problems. Step 1: Record the application name and error message. Step 2: Close and reopen the application. Step 3: Check whether the device meets the application's system requirements. Step 4: Verify that the application is updated to an approved version. Step 5: Restart the device if necessary. Step 6: Collect relevant error details if the problem continues. Step 7: Contact IT support. Do not install unauthorized software."
+  },
+  {
+    "id": "KB005",
+    "title": "Hardware and Peripheral Troubleshooting",
+    "category": "Hardware",
+    "keywords": [
+      "hardware",
+      "keyboard",
+      "mouse",
+      "monitor",
+      "printer"
+    ],
+    "content": "This guide helps troubleshoot common hardware problems. Step 1: Check whether the hardware device is powered on. Step 2: Verify that cables and connections are secure. Step 3: Check whether the device is detected by the operating system. Step 4: Restart the device if appropriate. Step 5: For printer problems, verify that the correct printer is selected and that it is online. Step 6: Do not attempt unauthorized hardware repairs. Step 7: Contact IT support if the device remains faulty."
+  },
+  {
+    "id": "KB006",
+    "title": "System Performance and Outage Troubleshooting",
+    "category": "System",
+    "keywords": [
+      "system",
+      "server",
+      "slow",
+      "outage",
+      "performance"
+    ],
+    "content": "This guide helps troubleshoot system performance problems. Step 1: Identify whether the problem affects one user or multiple users. Step 2: Record when the issue started. Step 3: Check whether the system displays error messages. Step 4: Restart an application only if safe and authorized. Step 5: Report suspected server outages immediately to the IT administrator. Step 6: Never restart production servers or critical infrastructure without authorization. Step 7: Escalate widespread service disruptions to the responsible technical team."
+  }
+]

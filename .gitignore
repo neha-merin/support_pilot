@@ -1,17 +1,19 @@
-
 # Virtual environment
 venv/
+.env/
 .venv/
+
+# API keys and secrets
+.env
+.env.*
 
 # Python cache
 __pycache__/
-*.py[cod]
+*.pyc
 
 # Local database
 tickets.db
+*.db
 
-# Environment variables
-.env
-
-# VS Code settings
+# IDE files
 .vscode/

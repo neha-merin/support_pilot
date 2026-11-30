@@ -1,0 +1,9 @@
+﻿query,expected_document_id
+"VPN connection keeps failing and I cannot access the company VPN",KB001
+"Unable to connect to the office network or internet",KB002
+"I forgot my password and cannot log into my account",KB003
+"Software application crashes whenever I try to open it",KB004
+"My keyboard or mouse is not working properly",KB005
+"My computer is running very slowly and applications freeze",KB006
+"How can I prepare a chocolate cake",NONE
+"Tell me about football match scores",NONE
